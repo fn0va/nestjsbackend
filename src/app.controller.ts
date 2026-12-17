@@ -21,24 +21,14 @@ export class AppController {
   }
 
   @Get('items')
-  getItems(
-    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-    @Query('active', new DefaultValuePipe(false), ParseBoolPipe) active: boolean
-  ) {
-    return {
-      page,
-      active,
-      info: `Загружаем страницу №${page}, только активные: ${active}`
-    };
+  getItems() {
+    return this.appService.getAllItems();
   }
 
   @Post('items')
   createItem(
     @Body(new ZodValidationPipe(CreateItemSchema)) body: CreateItemDto
   ) {
-    return {
-      status: 'created',
-      item: body
-    };
+    return this.appService.createItem(body);
   }
 }

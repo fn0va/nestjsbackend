@@ -10,7 +10,7 @@ export class ZodValidationPipe implements PipeTransform {
         if (!result.success) {
             throw new BadRequestException({
                 message: 'Ошибки валидации данных',
-                error: result.error.flatten().fieldErrors
+                error: z.flattenError(result.error).fieldErrors
             })
         }
         return result.data;
