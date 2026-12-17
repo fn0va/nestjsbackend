@@ -1,4 +1,4 @@
-import { Controller, DefaultValuePipe, Get, Post, Body, Param, ParseBoolPipe, ParseIntPipe, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, ParseIntPipe, Query } from '@nestjs/common';
 import { AppService } from './app.service';
 import { ZodValidationPipe } from './pipes/zod-validation.pipe';
 import { CreateItemDto, CreateItemSchema } from './dto/create-item.schema';
