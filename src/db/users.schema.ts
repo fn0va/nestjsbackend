@@ -1,10 +1,11 @@
-import { pgTable, integer, serial, text } from "drizzle-orm/pg-core";
+import { pgTable, integer, serial, text, timestamp } from "drizzle-orm/pg-core";
 
-export const items = pgTable('items',{
+export const users = pgTable('items',{
     id: serial('id').primaryKey(),
     name: text('name').notNull(),
     username: integer('username'),
     email: text('email').notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull()
 }); 
 
 

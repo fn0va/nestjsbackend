@@ -1,0 +1,8 @@
+services:
+  postgres:
+    ports: !reset []
+
+  api:
+    build:
+      target: production
+    volumes: !reset []

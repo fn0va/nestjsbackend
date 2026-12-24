@@ -1,13 +1,20 @@
-FROM node:22-alpine
-
+# common base
+FROM node:22-alpine as base
 WORKDIR /app
+COPY package*.json ./
 
-COPY package*.json
-run npm ci
-
+# dev
+FROM base as development
+RUN npm ci
 COPY . .
+CMD ["npm", "run", "start:dev"]
+
+# builder for prod
+FROM development as builder
 RUN npm run build
 
-EXPOSE 3000
-
+# prod
+FROM base as production
+RUN npm ci --omit=dev
+COPY --from=builder /app/dist ./dist
 CMD ["node", "dist/main.js"]
